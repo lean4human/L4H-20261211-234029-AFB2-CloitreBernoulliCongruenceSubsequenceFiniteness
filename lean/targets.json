@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234029-AFB2-CloitreBernoulliCongruenceSubsequenceFiniteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $B_k$ be the $k$th Bernoulli number. For each positive integer $n$, define\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}(2n+1)(3^n+1)B_{2n}.\n$$\n\nThe sequence A090825 consists of the nonprime positive integers $n$ for which $F(n)$ is an integer. Are there only finitely many terms $n$ of A090825 for which $F(n)\\equiv 1\\pmod{n}$? Cloitre lists $91$ and $247$ as examples.",
+          "title": "Are there only finitely many terms of A090825 satisfying Cloitre’s congruence?",
+          "value": "The question asks whether the Bernoulli expression takes the residue one modulo its index at only finitely many terms of the sequence."
+        },
+        "zh": {
+          "statement": "设 $B_k$ 为第 $k$ 个伯努利数。对每个正整数 $n$，定义\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}(2n+1)(3^n+1)B_{2n}.\n$$\n\n数列 A090825 由使 $F(n)$ 为整数的非素数正整数 $n$ 组成。A090825 中满足 $F(n)\\equiv 1\\pmod{n}$ 的项只有有限多个吗？Cloitre 给出的例子有 $91$ 和 $247$。",
+          "title": "A090825 中满足 Cloitre 同余条件的项只有有限多个吗？",
+          "value": "本题询问该伯努利数表达式模其下标同余于一的数列项是否只有有限多个。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benoit Cloitre"
+        ],
+        "locator": "OEIS A090825. Final question in the Comments section. The sequence heading defines A090825.",
+        "path": "README.md",
+        "prior_credit": "Benoit Cloitre defined the sequence and posed the question in OEIS A090825.",
+        "revision": "2a420ceec32005751db9f6eb377a026c767ac9c6",
+        "sha256": "2519fcc5ea2cbec303b499784273de4ccc8adca0628a5a24279209acfc519f61"
+      },
+      "state": "preparing",
+      "target_digest": "b98cfc7bc08dd85bcee10f1c8e8159f196b334fc3205f5d0eb56249dc19c0a96"
+    }
+  }
 }
