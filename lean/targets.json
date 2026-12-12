@@ -24,6 +24,30 @@
           "value": "本题询问该伯努利数表达式模其下标同余于一的数列项是否只有有限多个。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded by positivity and primes are excluded by the sequence definition. One is included by the source and satisfies the congruence modulo one.",
+        "correspondence": {
+          "conclusion": "The target states that the set of all qualifying indices is finite. This is the affirmative proposition in the original question.",
+          "correspondence": "Lean uses natural indices, rational arithmetic for the defining value, and a single integer witness for both integrality and the congruence. Set finiteness expresses finiteness of the selected terms.",
+          "definitions": "The defining value multiplies three halves, the reciprocal of the index, twice the index plus one, one plus three raised to the index, and the Bernoulli number at twice the index.",
+          "hypotheses": "The index must be positive and nonprime. The rational defining value must equal an integer, and the index must divide that integer minus one.",
+          "reviewer": "site-review-3GRkIRRJtUGy2yTVog0eTqLIBBteWkNgcOSbQNqXDVo",
+          "scope": "The finite set covers the entire subsequence asked about by Cloitre. The composite-factor conjecture at the start of the comments and the following assertion about primes concern different propositions.",
+          "source_statement": "The heading of OEIS A090825 defines the sequence, and the final sentence of the comments asks whether the subsequence of terms with residue one modulo their index is finite."
+        },
+        "dependencies": "The target imports Mathlib and uses its Bernoulli numbers, natural-number primality, rational and integer coercions, integer divisibility, and set finiteness.",
+        "domains": "The index is a natural number filtered by positivity and nonprimality. The product is rational and the divisor and dividend are integers.",
+        "evidence": {
+          "audit_sha256": "3eca8bd4263363bb3046b0f4bf6f0337e376d20e5a7344dfdabdb2def9873b3a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "923f4000891e9140c27ae5a62800f6ce6b5dc43e00b7751835c33cb1b6aefe14"
+        },
+        "nonvacuity": "The source lists ninety-one and two hundred forty-seven as qualifying examples. At index one the defining value is three and its difference from one is divisible by one.",
+        "preparer": "site-publication-2a420ceec32005751db9f6eb377a026c767ac9c6",
+        "reviewer": "site-review-3GRkIRRJtUGy2yTVog0eTqLIBBteWkNgcOSbQNqXDVo",
+        "source_sha256": "2519fcc5ea2cbec303b499784273de4ccc8adca0628a5a24279209acfc519f61",
+        "target_digest": "b98cfc7bc08dd85bcee10f1c8e8159f196b334fc3205f5d0eb56249dc19c0a96"
+      },
       "source": {
         "authors": [
           "Benoit Cloitre"
@@ -34,7 +58,7 @@
         "revision": "2a420ceec32005751db9f6eb377a026c767ac9c6",
         "sha256": "2519fcc5ea2cbec303b499784273de4ccc8adca0628a5a24279209acfc519f61"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b98cfc7bc08dd85bcee10f1c8e8159f196b334fc3205f5d0eb56249dc19c0a96"
     }
   }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For index one the Bernoulli number is the second Bernoulli number and the rational factors give a value of three.",
+      "clause": "bernoulli-expression",
+      "conclusion": "The product in the target supplies the rational value whose equality to an integer witness defines integrality.",
+      "definitions": "The rational factors are three halves, the reciprocal of the index, twice the index plus one, one plus three to the power of the index, and the Bernoulli number with twice the index as subscript.",
+      "dependencies": "The Lean expression uses Mathlib bernoulli at a natural index and explicitly fixes the factor types in the rationals.",
+      "hypotheses": "Positivity guarantees that the reciprocal has a nonzero denominator. The entire product is formed in the rationals before imposing integrality.",
+      "nonvacuity": "The product is defined at the first term of the sequence. The even Bernoulli index also makes the convention for the first Bernoulli number irrelevant here.",
+      "quantifiers": "The recipe applies to each positive index considered for membership. Every occurrence of the index uses that same natural number.",
+      "scope_and_credit": "The factorization is the defining expression in the heading of A090825, which is credited to Benoit Cloitre in the OEIS author field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source data and program include one, a positive nonprime, and Lean excludes zero and all primes using the two explicit conjuncts.",
+      "clause": "sequence-membership",
+      "conclusion": "The membership part of the predicate identifies precisely the A090825 terms before the integer divisibility condition is imposed.",
+      "definitions": "The conjuncts for positivity, nonprimality, and equality of the rational value to a cast integer give the membership conditions of A090825.",
+      "dependencies": "The formal clause uses natural primality and the canonical coercion from integers into the rationals.",
+      "hypotheses": "The integer witness is required to equal the full rational value. It is neither a rounded value nor a numerator obtained by clearing denominators.",
+      "nonvacuity": "The first displayed term of A090825 is one and its defining value is the integer three, so membership is realized.",
+      "quantifiers": "The outer set ranges over every natural index and the integer witness is chosen separately for each index.",
+      "scope_and_credit": "The OEIS heading defines membership by the actual integer value. The distinct first comment proposes a sufficient criterion on prime factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modulus is positive. At modulus one, one divides the difference from one for every integer witness.",
+      "clause": "integer-congruence",
+      "conclusion": "The target retains exactly those A090825 terms whose integer value satisfies Cloitre’s residue condition.",
+      "definitions": "A residue of one modulo the index means that the index divides the value minus one in the integers.",
+      "dependencies": "The divisibility relation uses the integer coercion of the natural index and integer subtraction from the witness.",
+      "hypotheses": "Membership gives an integer value. The explicit integer type of the witness makes the subtraction and divisibility integer operations.",
+      "nonvacuity": "The source gives ninety-one and two hundred forty-seven as examples of the residue condition among terms of A090825.",
+      "quantifiers": "For each candidate term the same integer witness appears in both the equality and the divisibility conjunct.",
+      "scope_and_credit": "The clause expresses the congruence in Cloitre’s subsequence question. The separate congruence sentence about prime indices has a different domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS data and program start at one. The source lists ninety-one and two hundred forty-seven as examples of the residue condition.",
+      "clause": "unit-index",
+      "conclusion": "The index one meets the complete predicate because one divides the difference between three and one.",
+      "definitions": "The value at index one is three because the second Bernoulli number is one sixth and the other factors multiply to eighteen.",
+      "dependencies": "This interpretation uses the second Bernoulli number, the integer divisibility relation at one, and natural-number nonprimality at one.",
+      "hypotheses": "The index one is positive and nonprime, and the integer three witnesses equality to the rational product.",
+      "nonvacuity": "The index one realizes all conjuncts at once and exhibits an actual element of the set whose finiteness is asked about.",
+      "quantifiers": "The set comprehension applies the membership predicate to the index one along with all other natural indices.",
+      "scope_and_credit": "The OEIS sequence definition and data determine the lower boundary. Cloitre’s illustrative list in the comments supplies examples within the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term is allowed and zero is excluded. The cited examples give individual qualifying terms and leave all larger indices in scope.",
+      "clause": "subsequence-finiteness",
+      "conclusion": "Set.Finite states the affirmative answer. Its negation expresses that the specified set is infinite.",
+      "definitions": "An element is a positive nonprime index with an integer Bernoulli value congruent to one modulo the index.",
+      "dependencies": "Mathlib set finiteness applies to the set of natural indices. The target uses its own membership predicate and the Mathlib Bernoulli function.",
+      "hypotheses": "The set requires exactly the domain, integrality, and residue conditions in the question. There is no bound on candidates or filter on their prime factors.",
+      "nonvacuity": "The source reports qualifying indices and index one satisfies the predicate. The question concerns the size of the resulting set.",
+      "quantifiers": "Finiteness applies to the set of all natural indices that satisfy the complete predicate. The witness is local to each element of that set.",
+      "scope_and_credit": "Cloitre explicitly posed this finiteness question in the final comment. The Trureturing declaration about index eight hundred thirty-three refutes the earlier composite-factor conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "923f4000891e9140c27ae5a62800f6ce6b5dc43e00b7751835c33cb1b6aefe14",
+  "repository": "lean4human/L4H-20261211-234029-AFB2-CloitreBernoulliCongruenceSubsequenceFiniteness",
+  "reviewer_operation": "site-review-3GRkIRRJtUGy2yTVog0eTqLIBBteWkNgcOSbQNqXDVo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source heading defines the nonprime indices at which the rational Bernoulli expression is an integer. The source data and program fix the positive domain, including one. The final comment adds residue one modulo the index and explicitly asks whether this subsequence is finite. The target carries all four conditions and places finiteness around the full set of qualifying indices. Its integer witness links the rational expression to integer divisibility. The examples illustrate satisfaction of the conditions. The comment’s separate sufficient condition for integrality and its assertion for primes are distinct statements.",
+  "source_digest": "2519fcc5ea2cbec303b499784273de4ccc8adca0628a5a24279209acfc519f61",
+  "target_id": "proposition"
+}

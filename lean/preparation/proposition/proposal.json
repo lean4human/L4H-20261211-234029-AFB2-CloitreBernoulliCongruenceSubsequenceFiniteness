@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $B_k$ be the $k$th Bernoulli number. For each positive integer $n$, define\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}(2n+1)(3^n+1)B_{2n}.\n$$",
+      "id": "bernoulli-expression",
+      "lean_fragment": "(3 / 2 : ℚ) * (1 / (n : ℚ)) * (2 * (n : ℚ) + 1) *\n          ((3 : ℚ) ^ n + 1) * bernoulli (2 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence A090825 consists of the nonprime positive integers $n$ for which $F(n)$ is an integer.",
+      "id": "sequence-membership",
+      "lean_fragment": "n : ℕ | 0 < n ∧ ¬ Nat.Prime n ∧\n    ∃ z : ℤ,\n      (3 / 2 : ℚ) * (1 / (n : ℚ)) * (2 * (n : ℚ) + 1) *\n          ((3 : ℚ) ^ n + 1) * bernoulli (2 * n) = (z : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a term $n$ of the sequence, the congruence means $n\\mid(F(n)-1)$ in $\\mathbb Z$.",
+      "id": "integer-congruence",
+      "lean_fragment": "∃ z : ℤ,\n      (3 / 2 : ℚ) * (1 / (n : ℚ)) * (2 * (n : ℚ) + 1) *\n          ((3 : ℚ) ^ n + 1) * bernoulli (2 * n) = (z : ℚ) ∧\n        (n : ℤ) ∣ (z - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence includes the term $1$.",
+      "id": "unit-index",
+      "lean_fragment": "0 < n ∧ ¬ Nat.Prime n ∧\n    ∃ z : ℤ,\n      (3 / 2 : ℚ) * (1 / (n : ℚ)) * (2 * (n : ℚ) + 1) *\n          ((3 : ℚ) ^ n + 1) * bernoulli (2 * n) = (z : ℚ) ∧\n        (n : ℤ) ∣ (z - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there only finitely many terms $n$ of A090825 for which $F(n)\\equiv 1\\pmod{n}$? Cloitre lists $91$ and $247$ as examples.",
+      "id": "subsequence-finiteness",
+      "lean_fragment": "Set.Finite {n : ℕ | 0 < n ∧ ¬ Nat.Prime n ∧\n    ∃ z : ℤ,\n      (3 / 2 : ℚ) * (1 / (n : ℚ)) * (2 * (n : ℚ) + 1) *\n          ((3 : ℚ) ^ n + 1) * bernoulli (2 * n) = (z : ℚ) ∧\n        (n : ℤ) ∣ (z - 1)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a420ceec32005751db9f6eb377a026c767ac9c6",
+  "reading": {
+    "en": {
+      "contribution": "The formalization records the Bernoulli expression, membership in the sequence, and the integer divisibility condition. A proof of the target would establish finiteness, and a proof of its negation would establish infinitude.",
+      "credit": "Benoit Cloitre defined A090825 and posed the finiteness question in the final sentence of its comments. The OEIS entry credits him and gives the date February 11, 2004.",
+      "motivation": "Cloitre asks how often the integer value defining an A090825 term leaves residue one modulo the index. His examples motivate asking whether the whole subsequence is finite.",
+      "statement": "Let $B_k$ be the $k$th Bernoulli number. For each positive integer $n$, define\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}(2n+1)(3^n+1)B_{2n}.\n$$\n\nThe sequence A090825 consists of the nonprime positive integers $n$ for which $F(n)$ is an integer. Are there only finitely many terms $n$ of A090825 for which $F(n)\\equiv 1\\pmod{n}$? Cloitre lists $91$ and $247$ as examples.",
+      "title": "Are there only finitely many terms of A090825 satisfying Cloitre’s congruence?"
+    },
+    "zh": {
+      "contribution": "此形式化同时记录伯努利数表达式、数列的成员条件和整数整除条件。证明目标将确立该子序列有限，证明目标的否定将确立该子序列无限。",
+      "credit": "Benoit Cloitre 定义了数列 A090825，并在该条目评论栏末句提出有限性问题。该条目的署名栏记载了他的姓名和二零零四年二月十一日的日期。",
+      "motivation": "Cloitre 在数列 A090825 中举出若干项，其定义式的整数值模该项本身同余于一，并进一步询问满足这一条件的所有数列项是否只有有限多个。",
+      "statement": "设 $B_k$ 为第 $k$ 个伯努利数。对每个正整数 $n$，定义\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}(2n+1)(3^n+1)B_{2n}.\n$$\n\n数列 A090825 由使 $F(n)$ 为整数的非素数正整数 $n$ 组成。A090825 中满足 $F(n)\\equiv 1\\pmod{n}$ 的项只有有限多个吗？Cloitre 给出的例子有 $91$ 和 $247$。",
+      "title": "A090825 中满足 Cloitre 同余条件的项只有有限多个吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234029-AFB2-CloitreBernoulliCongruenceSubsequenceFiniteness",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded by positivity and primes are excluded by the sequence definition. One is included by the source and satisfies the congruence modulo one.",
+    "correspondence": {
+      "conclusion": "The target states that the set of all qualifying indices is finite. This is the affirmative proposition in the original question.",
+      "correspondence": "Lean uses natural indices, rational arithmetic for the defining value, and a single integer witness for both integrality and the congruence. Set finiteness expresses finiteness of the selected terms.",
+      "definitions": "The defining value multiplies three halves, the reciprocal of the index, twice the index plus one, one plus three raised to the index, and the Bernoulli number at twice the index.",
+      "hypotheses": "The index must be positive and nonprime. The rational defining value must equal an integer, and the index must divide that integer minus one.",
+      "reviewer": "site-review-3GRkIRRJtUGy2yTVog0eTqLIBBteWkNgcOSbQNqXDVo",
+      "scope": "The finite set covers the entire subsequence asked about by Cloitre. The composite-factor conjecture at the start of the comments and the following assertion about primes concern different propositions.",
+      "source_statement": "The heading of OEIS A090825 defines the sequence, and the final sentence of the comments asks whether the subsequence of terms with residue one modulo their index is finite."
+    },
+    "dependencies": "The target imports Mathlib and uses its Bernoulli numbers, natural-number primality, rational and integer coercions, integer divisibility, and set finiteness.",
+    "domains": "The index is a natural number filtered by positivity and nonprimality. The product is rational and the divisor and dividend are integers.",
+    "nonvacuity": "The source lists ninety-one and two hundred forty-seven as qualifying examples. At index one the defining value is three and its difference from one is divisible by one.",
+    "preparer": "site-publication-2a420ceec32005751db9f6eb377a026c767ac9c6",
+    "reviewer": "site-review-3GRkIRRJtUGy2yTVog0eTqLIBBteWkNgcOSbQNqXDVo",
+    "source_sha256": "2519fcc5ea2cbec303b499784273de4ccc8adca0628a5a24279209acfc519f61",
+    "target_digest": "b98cfc7bc08dd85bcee10f1c8e8159f196b334fc3205f5d0eb56249dc19c0a96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoit Cloitre"
+    ],
+    "locator": "OEIS A090825. Final question in the Comments section. The sequence heading defines A090825.",
+    "path": "README.md",
+    "prior_credit": "Benoit Cloitre defined the sequence and posed the question in OEIS A090825.",
+    "revision": "2a420ceec32005751db9f6eb377a026c767ac9c6",
+    "sha256": "2519fcc5ea2cbec303b499784273de4ccc8adca0628a5a24279209acfc519f61"
+  },
+  "source_digest": "2519fcc5ea2cbec303b499784273de4ccc8adca0628a5a24279209acfc519f61",
+  "sources": {
+    "README.md": {
+      "sha256": "2519fcc5ea2cbec303b499784273de4ccc8adca0628a5a24279209acfc519f61"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  Set.Finite {n : ℕ | 0 < n ∧ ¬ Nat.Prime n ∧\n    ∃ z : ℤ,\n      (3 / 2 : ℚ) * (1 / (n : ℚ)) * (2 * (n : ℚ) + 1) *\n          ((3 : ℚ) ^ n + 1) * bernoulli (2 * n) = (z : ℚ) ∧\n        (n : ℤ) ∣ (z - 1)}\n",
+    "state": "preparing",
+    "target_digest": "b98cfc7bc08dd85bcee10f1c8e8159f196b334fc3205f5d0eb56249dc19c0a96"
+  },
+  "target_id": "proposition"
+}
